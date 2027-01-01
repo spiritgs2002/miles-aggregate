@@ -1,0 +1,8 @@
+{
+  "name": "miles-aggregate",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  }
+}
