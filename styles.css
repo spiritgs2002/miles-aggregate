@@ -1,5 +1,5 @@
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(160deg,#fdf8ee,#eef4ee 55%,#e8efe9);color:#1d2b24;min-height:100vh}
-main{max-width:960px;margin:0 auto;padding:28px 20px 48px}
+main{max-width:1200px;margin:0 auto;padding:28px 20px 48px}
 .edition-switch{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-bottom:18px}
 .edition-switch a{padding:8px 16px;border-radius:999px;background:#fff;color:#2f5d46;text-decoration:none;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:.25s}
 .edition-switch a:hover{transform:translateY(-2px)}
@@ -9,7 +9,7 @@ main{max-width:960px;margin:0 auto;padding:28px 20px 48px}
 .identity{font-size:20px;font-weight:700;color:#b8862b;margin:8px 0}
 .bio{font-size:17px;color:#4a5a50;max-width:560px;margin:0 auto;line-height:1.6}
 .projects{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.projects li{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:22px;padding:26px;box-shadow:0 10px 30px rgba(35,79,58,.10);transition:.3s;animation:fadeUp .8s ease both}
+.projects li{overflow-wrap:anywhere;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:22px;padding:26px;box-shadow:0 10px 30px rgba(35,79,58,.10);transition:.3s;animation:fadeUp .8s ease both}
 .projects li:nth-child(2){animation-delay:.1s}.projects li:nth-child(3){animation-delay:.2s}.projects li:nth-child(4){animation-delay:.3s}
 .projects li:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 20px 44px rgba(35,79,58,.18)}
 .projects h2{margin:0 0 10px;font-size:26px}
@@ -20,9 +20,11 @@ main{max-width:960px;margin:0 auto;padding:28px 20px 48px}
 .project-links a:hover{opacity:.88;transform:translateY(-2px)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.intro h1{font-size:42px}}
-.social .project-links a{background:#1d4d3a!important;color:#fff!important}
+.social .project-links a,
+.social .project-links .wechat-copy{background:#1d4d3a;color:#fff}
 .social .project-links{flex-direction:row;flex-wrap:wrap;gap:8px}
-.social .project-links a{font-size:15px;padding:10px 16px}
+.social .project-links a,
+.social .project-links .wechat-copy{font-size:15px;padding:10px 16px}
 
 a {
   display: inline-flex;
@@ -30,7 +32,8 @@ a {
   min-height: 44px;
 }
 
-a:focus-visible {
+a:focus-visible,
+.wechat-copy:focus-visible {
   outline: 3px solid #7a5a16;
   outline-offset: 2px;
 }
@@ -42,5 +45,33 @@ a:focus-visible {
 @media (min-width: 44rem) {
   .projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wechat-copy {
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wechat-copy:hover {
+  opacity: .88;
+}
+
+.wechat-copy-status:not(:empty) {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+@media (min-width: 64rem) {
+  .projects {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
