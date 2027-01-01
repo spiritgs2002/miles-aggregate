@@ -1,18 +1,18 @@
 # Miles 聚合页架构
 
-`index.html` 按 PRD 顺序维护四项名称、简介及链接。`styles.css` 提供移动端单列、宽屏双列和键盘焦点样式。页面仅使用 HTML/CSS，无框架、客户端脚本或后端。
+英文版 `index.html` 和简体中文版 `cn.html` 各自声明文档语言，以相对链接手动切换，并用 `aria-current="page"` 标记当前版。两版共用 `styles.css`，支持手机单列、桌面双列、链接换行和键盘焦点。站点仅使用 HTML/CSS。
 
-在项目目录运行 `npm run build` 生成 `dist/index.html` 和 `dist/styles.css`。可直接打开构建后的 HTML 预览。样式表使用相对路径，适配 GitHub Pages 项目子路径。`npm test` 使用 Node.js 内置测试运行器，在临时目录构建并检查产物、项目顺序、简介及链接。安装 Node.js 22 或更高版本即可运行，无需安装 npm 依赖。
+使用 Node.js 22 或更高版本，无需安装 npm 依赖。运行 `npm run build` 生成 `dist/index.html`、`dist/cn.html` 和 `dist/styles.css`，浏览器可直接打开。运行 `npm test` 在临时目录构建并检查文件、切换链接、地区目录和样式。
 
-## 公开入口核验
+## MIL-221 公开入口核验
 
-| 项目 | 入口 | 匿名 GET 和归属依据 |
-| --- | --- | --- |
-| Mendshot | [产品支持](https://spiritgs2002.github.io/mendshot-site/) | HTTP 200，标题为 Mendshot Support，与项目商店文案登记的支持站点同源 |
-| CaffCurve | [产品支持](https://spiritgs2002.github.io/app-legal/caffcurve/support.html) | HTTP 200，标题为 CaffCurve Support，URL 与上架文案一致 |
-| 一笔勾销 | [中国区 App Store](https://apps.apple.com/cn/app/id6827077429) | HTTP 200，标题为一笔勾销·极简待办，Apple 查询返回敏 龚，Bundle ID 为 `com.andy.stickynotes` |
-| ai-dev-team-kit | [GitHub 仓库](https://github.com/spiritgs2002/ai-dev-team-kit) | HTTP 200，公开仓库属 `spiritgs2002`，与本地 Git origin 一致 |
+本地核验于 2026-12-31（纽约时间）。Apple Lookup 使用 `id=6851710357,6852664353,6827077429` 分别查询 [美国区](https://itunes.apple.com/lookup?id=6851710357,6852664353,6827077429&country=us) 和 [中国区](https://itunes.apple.com/lookup?id=6851710357,6852664353,6827077429&country=cn)。美区返回三款，中国区返回一款。三款的 Apple Lookup 开发者均为敏 龚。
 
-Apple 查询返回 Mendshot 的 `app.mendshot.ios` 和 CaffCurve 的 `com.caffcurve.app`，开发者均为敏 龚。两项的美国区商店链接从当前网络访问会转到中国区商店首页，因此此版使用官方支持页。
+| 项目 | 美国区 | 中国区 | 支持或源码（访问返回 HTTP 200） |
+| --- | --- | --- | --- |
+| Mendshot | [6851710357](https://apps.apple.com/us/app/mendshot-site-photo-reports/id6851710357) | 无记录 | [官方支持](https://spiritgs2002.github.io/mendshot-site/support.html) |
+| CaffCurve | [6852664353](https://apps.apple.com/us/app/caffcurve-caffeine-cutoff/id6852664353) | 无记录 | [官方支持](https://spiritgs2002.github.io/app-legal/caffcurve/support.html) |
+| One Stroke / 一笔勾销 | [6827077429](https://apps.apple.com/us/app/one-stroke-minimal-to-do/id6827077429) | [6827077429](https://apps.apple.com/cn/app/id6827077429) | [中英文官方支持与反馈](https://spiritgs2002.github.io/sticky-notes-site/privacy-policy.html)，与隐私政策同页 |
+| ai-dev-team-kit | 源码入口 | 源码入口 | [GitHub 仓库](https://github.com/spiritgs2002/ai-dev-team-kit) |
 
-部署、X 简介更新及独立 QA 由 MIL-210 后续步骤执行。App Store 提审等待老板确认。
+当前网络以 `curl -L` 访问三个美区入口，最终均落到中国区商店首页 `https://apps.apple.com/cn/iphone/today`（HTTP 200）。美区目录已核验，美区产品页的实际可达性待在对应 storefront 复验。中国区一笔勾销短链接跳转至含原应用 ID 的中国区产品页，返回 HTTP 200。

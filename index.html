@@ -1,34 +1,53 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Miles 的项目</title>
+  <title>Miles’s Projects</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <main>
-    <h1>Miles 的项目</h1>
+    <nav class="edition-switch" aria-label="Regional editions">
+      <a href="./index.html" lang="en" hreflang="en" aria-current="page">International (US)</a>
+      <a href="./cn.html" lang="zh-CN" hreflang="zh-CN">中国区</a>
+    </nav>
+    <header class="intro">
+      <h1>Miles</h1>
+      <p class="identity">Math teacher, 45</p>
+      <p class="bio">I build apps with an AI team. In my spare time, I take my LC120 on road trips.</p>
+    </header>
     <ul class="projects">
       <li>
         <h2>Mendshot</h2>
-        <p>把现场照片整理成可分享的报告。</p>
-        <a href="https://spiritgs2002.github.io/mendshot-site/">Mendshot 产品支持</a>
+        <p>Turn site photos into reports you can share.</p>
+        <div class="project-links">
+          <a href="https://apps.apple.com/us/app/mendshot-site-photo-reports/id6851710357">View on the App Store: Mendshot</a>
+          <a href="https://spiritgs2002.github.io/mendshot-site/support.html">Mendshot Support</a>
+        </div>
       </li>
       <li>
         <h2>CaffCurve</h2>
-        <p>记录咖啡因摄入，查看随时间变化的估算曲线。</p>
-        <a href="https://spiritgs2002.github.io/app-legal/caffcurve/support.html">CaffCurve 产品支持</a>
+        <p>Log your caffeine intake and see how your estimated caffeine levels change over time.</p>
+        <div class="project-links">
+          <a href="https://apps.apple.com/us/app/caffcurve-caffeine-cutoff/id6852664353">View on the App Store: CaffCurve</a>
+          <a href="https://spiritgs2002.github.io/app-legal/caffcurve/support.html">CaffCurve Support</a>
+        </div>
       </li>
       <li>
-        <h2>一笔勾销</h2>
-        <p>在 iPhone 上记录和勾选本地待办。</p>
-        <a href="https://apps.apple.com/cn/app/id6827077429">在 App Store 查看一笔勾销</a>
+        <h2>One Stroke</h2>
+        <p>Keep a to-do list on your iPhone and check off tasks as you go.</p>
+        <div class="project-links">
+          <a href="https://apps.apple.com/us/app/one-stroke-minimal-to-do/id6827077429">在 App Store 查看One Stroke</a>
+          <a href="https://spiritgs2002.github.io/sticky-notes-site/privacy-policy.html">One Stroke Support</a>
+        </div>
       </li>
       <li>
         <h2>ai-dev-team-kit</h2>
-        <p>基于 Paperclip 的多模型 AI 研发团队编排工具包。</p>
-        <a href="https://github.com/spiritgs2002/ai-dev-team-kit">查看 ai-dev-team-kit 源码</a>
+        <p>A toolkit for coordinating AI development teams across multiple models with Paperclip.</p>
+        <div class="project-links">
+          <a href="https://github.com/spiritgs2002/ai-dev-team-kit">View ai-dev-team-kit on GitHub</a>
+        </div>
       </li>
     </ul>
   </main>
